@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный тренер AI</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .app {
+      max-width: 460px;
+      margin: auto;
+    }
+    h1 { color: #70e1b5; }
+    .card {
+      background: #1d2b40;
+      padding: 20px;
+      border-radius: 16px;
+      margin: 16px 0;
+    }
+    button, select {
+      width: 100%;
+      padding: 14px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #70e1b5;
+      color: #10251e;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    select { background: white; }
+    #result {
+      line-height: 1.6;
+      color: #d7e5f2;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>Личный тренер AI</h1>
+    <p>Твой персональный помощник для тренировок</p>
+
+    <section class="card">
+      <h2>Какое у тебя сегодня настроение?</h2>
+      <select id="mood">
+        <option value="motivate">Мотивировать</option>
+        <option value="calm">Спокойно</option>
+        <option value="firm">Настойчиво</option>
+      </select>
+
+      <h2>Интенсивность тренировки</h2>
+      <select id="load">
+        <option value="normal">Обычная</option>
+        <option value="easy">Лёгкая</option>
+      </select>
+
+      <button onclick="startWorkout()">Начать</button>
+    </section>
+
+    <section class="card">
+      <h2>Твой тренер</h2>
+      <p id="result">Выбери настроение и интенсивность. Я подготовлю приветствие!</p>
+    </section>
+  </main>
+
+  <script>
+    function startWorkout() {
+      const mood = document.getElementById("mood").value;
+      const load = document.getElementById("load").value;
+      let greeting = "";
+
+      if (mood === "motivate") {
+        greeting = "Отлично! Сегодня двигаемся вперёд. Главное — регулярность и правильная техника!";
+      } else if (mood === "calm") {
+        greeting = "Сегодня работаем спокойно, без спешки. Прислушивайся к самочувствию.";
+      } else {
+        greeting = "Соберись и действуй последовательно. Но не тренируйся через боль!";
+      }
+
+      if (load === "easy") {
+        greeting += " Сегодня выбираем лёгкий режим.";
+      } else {
+        greeting += " Выбираем обычный режим, ориентируясь на самочувствие.";
+      }
+
+      document.getElementById("result").textContent = greeting;
+    }
+  </script>
+</body>
+</html>
